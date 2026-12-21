@@ -47,7 +47,7 @@ description: 把需求或已确认方向转化为清晰方案与可执行拆解�
 
 ## 工作流程
 
-1. 读取 `route-lookup` 输出、命中页面的核心文件与必要代码上下文；「涉及契约」非空时先读对应 `docs/integration/` 文档；从 `route-debug` 进入时读其调试摘要（根因、分歧点、修复方向、受影响文件、复现用例）。需求画像未收敛时先盘问。
+1. 读取 `route-lookup` 输出、命中页面的核心文件与必要代码上下文；「涉及契约」非空时先读对应 `docs/routespec/integration/` 文档；从 `route-debug` 进入时读其调试摘要（根因、分歧点、修复方向、受影响文件、复现用例）。需求画像未收敛时先盘问。
 2. 确认任务目标、范围内、范围外；对比当前行为与目标行为，给出推荐的实现方向。
 3. 说明受影响的关键文件、设计约束（引用在案契约或列待建）、风险、验收标准与验证方向。
 4. 任务拆解：按依赖顺序拆成带稳定 ID（`T1`/`T2`）的任务切片，每个任务列出文件范围、修改目标、验证方式与评审安排，并标注任务关系；单任务预计改动超过 10 个文件、跨 2 个以上业务域或叠加多个高风险面时，必须拆成可独立完成「编码 → 验证 → 按需评审」的小任务。
@@ -96,7 +96,7 @@ description: 把需求或已确认方向转化为清晰方案与可执行拆解�
 - ...
 
 ## 设计约束
-- 无 / 不可破坏的接口、数据、权限、兼容性等契约（引用 `docs/integration/...` 或列待建）：...
+- 无 / 不可破坏的接口、数据、权限、兼容性等契约（引用 `docs/routespec/integration/...` 条款号或列待建）：...
 
 ## 受影响文件
 - `path/to/file`（来源：路由 wiki / 扫描 / 不确定）：影响说明
@@ -131,12 +131,12 @@ description: 把需求或已确认方向转化为清晰方案与可执行拆解�
 ## RouteSync 与契约影响
 - 需要 route-sync：是 / 否 / 不确定
 - 预期新增/修改页面：...（页面名与核心锚点）
-- 契约影响：无 / 遵守（`docs/integration/...`）/ 修订（先契约后代码）/ 新建
+- 契约影响：无 / 遵守（`docs/routespec/integration/...` 条款号）/ 修订（先契约后代码）/ 新建
 ```
 
 ## 任务工作区
 
-- `spec.md` 写入 `docs/routespec/yyyy-MM-dd-{spec_name}/spec.md`。任务目录由本技能建立，贯穿 `spec → run-spec → route-sync` 全流程；任务产物（SQL、API 文档、测试报告、`plan-fix{n}.md`、`unresolved-issues.md`、`review{n}.md` 等）归集同目录，`spec.md` 是其索引与方案主文档。例外：契约文档落 `docs/integration/`（唯一权威），任务档案只留引用。
+- `spec.md` 写入 `docs/routespec/yyyy-MM-dd-{spec_name}/spec.md`。任务目录由本技能建立，贯穿 `spec → run-spec → route-sync` 全流程；任务产物（SQL、API 文档、测试报告、`plan-fix{n}.md`、`unresolved-issues.md`、`review{n}.md` 等）归集同目录，`spec.md` 是其索引与方案主文档。例外：契约文档落 `docs/routespec/integration/`（唯一权威），任务档案只留引用。
 - 任务目录命名用当前日期；`spec_name` 用短 kebab-case，中文任务名转稳定的英文或拼音摘要；目录已存在则追加 `-2`、`-3`。
 - 提交本任务变更时，提交信息记录任务目录位置（如 `Spec: docs/routespec/yyyy-MM-dd-{spec_name}`），由开发者惯用的提交技能或常规 git 流程完成。
 
